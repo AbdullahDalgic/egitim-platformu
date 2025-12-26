@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Eğitim Platformu - Demo Projesi
 
-## Getting Started
+Next.js App Router kullanılarak geliştirilmiş, üç modülden oluşan demo eğitim platformu.
 
-First, run the development server:
+## Özellikler
 
+### 1. Kullanıcı Yönetimi
+- 3 rol: Kullanıcı (user), Eğitmen (instructor), Admin
+- Basit login/logout sistemi
+- Cookie tabanlı session yönetimi
+
+### 2. Eğitim Satın Alma ve Ödeme
+- Eğitim listesi görüntüleme
+- Ödeme ekranı simülasyonu (kredi kartı formu)
+- Mock ödeme işleme
+- Satın alınan eğitimler listesi
+
+### 3. Canlı Ders Eşleştirme
+- Kullanıcılar canlı ders talebi oluşturabilir
+- Sistem otomatik olarak eğitmen atar
+- Eğitmenler bildirim sistemi ile yeni talepleri görür
+- Talep takip sistemi
+
+### 4. Admin Yönetim Paneli
+- Kullanıcı listesi ve yönetimi
+- Eğitim listesi ve yönetimi
+- Eğitmen listesi ve istatistikleri
+- Satın alınmış eğitimler listesi
+
+## Teknolojiler
+
+- **Next.js 16** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **Repository Pattern**
+- **Service Layer Architecture**
+
+## Kurulum
+
+### Gereksinimler
+- Node.js 18+ 
+- Yarn veya npm
+
+### Adımlar
+
+1. Bağımlılıkları yükleyin:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+yarn install
+# veya
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Geliştirme sunucusunu başlatın:
+```bash
+yarn dev
+# veya
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Tarayıcıda açın:
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Test Hesapları
 
-## Learn More
+### Kullanıcı
+- **E-posta**: `user@example.com`
+- **Şifre**: `password123`
 
-To learn more about Next.js, take a look at the following resources:
+### Eğitmen
+- **E-posta**: `instructor@example.com`
+- **Şifre**: `password123`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Admin
+- **E-posta**: `admin@example.com`
+- **Şifre**: `password123`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Proje Yapısı
 
-## Deploy on Vercel
+```
+src/
+├── app/                    # Next.js App Router sayfaları
+│   ├── api/               # API endpoint'leri
+│   ├── admin/              # Admin yönetim paneli
+│   ├── login/              # Giriş sayfası
+│   ├── my-courses/         # Satın alınan eğitimler
+│   └── live-lesson/        # Canlı ders talepleri
+├── components/              # React bileşenleri
+├── lib/
+│   ├── repositories/       # Repository pattern implementasyonları
+│   ├── services/           # Business logic servisleri
+│   ├── types/              # TypeScript type tanımları
+│   ├── store/              # In-memory veri saklama
+│   └── auth.ts             # Authentication yardımcıları
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Önemli Notlar
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Bu bir **demo projesidir**. Gerçek ödeme işlemi yapılmamaktadır.
+- Veriler **in-memory** olarak saklanmaktadır (sayfa yenilendiğinde sıfırlanır).
+- Production ortamı için veritabanı entegrasyonu gereklidir.
+- Detaylı mimari bilgiler için `ARCHITECTURE.md` dosyasına bakınız.
+
+## Komutlar
+
+```bash
+# Geliştirme sunucusu
+yarn dev
+
+# Production build
+yarn build
+
+# Production sunucusu
+yarn start
+
+# Lint kontrolü
+yarn lint
+```
+
+## Lisans
+
+Bu proje demo amaçlıdır.
